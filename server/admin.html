@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Dasbor · Kenangan Senja</title>
+    <link rel="icon" href="/img/logo.svg">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/shop.css">
+    <link rel="stylesheet" href="/css/experience.css">
+    <link rel="stylesheet" href="/css/admin.css">
+    <script defer src="/js/catalog.js"></script>
+    <script defer src="/js/client.js"></script>
+    <script defer src="/js/admin.js"></script>
+  </head>
+  <body class="admin">
+    <header>
+      <div class="wrap">
+        <a class="brand" href="/"><img src="/img/logo.svg" alt=""><span>Kenangan <em>Senja</em></span></a>
+        <a href="/">Lihat kedai ↗</a><button id="logout">Keluar</button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="heading">
+        <div><p class="eyebrow">Admin · Demo portofolio</p><h1>Dasbor <em>kedai.</em></h1></div>
+        <button id="reload">↻ Perbarui</button>
+      </div>
+      <div class="sections" role="group" aria-label="Bagian dasbor">
+        <button data-page="summary" aria-pressed="true">Ringkasan</button>
+        <button data-page="orders">Pesanan</button>
+        <button data-page="reservations">Reservasi</button>
+        <button data-page="products">Menu &amp; Produk</button>
+      </div>
+      <p id="feedback" role="status"></p>
+      <section id="content" aria-label="Data kedai">Memuat data…</section>
+    </main>
+    <dialog id="editor" aria-labelledby="editor-title">
+      <div class="dialog-head">
+        <h2 id="editor-title">Produk baru</h2>
+        <button class="icon-btn" aria-label="Tutup" data-dismiss>✕</button>
+      </div>
+      <form class="fields">
+        <label>Nama produk<input required name="name" maxlength="60"></label>
+        <label>Deskripsi<textarea required rows="3" name="description" maxlength="350"></textarea></label>
+        <div class="pair">
+          <label>Jenis<select name="category"><option value="kopi">Minuman</option><option value="biji">Biji kopi</option></select></label>
+          <label>Harga (Rp)<input required type="number" name="price" min="1000" max="1000000"></label>
+        </div>
+        <label>Foto katalog<select name="image"></select></label>
+        <p role="status"></p>
+        <button class="button">Simpan produk</button>
+      </form>
+    </dialog>
+    <dialog id="remove" aria-labelledby="remove-title">
+      <h2 id="remove-title">Hapus produk?</h2>
+      <p></p>
+      <div class="pair"><button data-dismiss>Batal</button><button class="button">Hapus</button></div>
+    </dialog>
+  </body>
+</html>

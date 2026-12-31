@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#150e0b" />
+    <meta
+      name="description"
+      content="Kenangan Senja, kedai kopi di Bandung. Jelajahi menu espresso, cappuccino, dan latte, serta temukan biji kopi untuk diseduh di rumah."
+    />
+    <title>Kenangan Senja — Kedai Kopi Bandung</title>
+    <link rel="icon" href="img/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/shop.css" />
+    <link rel="stylesheet" href="css/experience.css" />
+    <!-- STORE -->
+    <script src="js/catalog.js" defer></script>
+    <script src="js/client.js" defer></script>
+    <script src="js/steam.js" defer></script>
+    <script src="js/script.js" defer></script>
+    <script src="js/shop.js" defer></script>
+    <script src="js/account.js" defer></script>
+    <script src="js/experience.js" defer></script>
+    <script src="js/product-3d.js" defer></script>
+  </head>
+  <body>
+    <div class="welcome" aria-hidden="true">
+      <svg viewBox="0 0 54 50">
+        <clipPath id="cup-mask">
+          <path d="M5 24h37a18.5 18.5 0 0 1-37 0Z" />
+        </clipPath>
+        <rect width="54" height="20" y="24" clip-path="url(#cup-mask)" />
+        <image href="img/logo.svg" width="54" height="50" />
+      </svg>
+    </div>
+    <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+      <symbol id="search" viewBox="0 0 24 24">
+        <circle cx="10.5" cy="10.5" r="7.8" />
+        <path d="m16.3 16.3 5.2 5.2" />
+      </symbol>
+      <symbol id="bag" viewBox="0 0 24 24">
+        <path
+          d="M5 6.5h14l1.5 13a2 2 0 0 1-2 2H5.5a2 2 0 0 1-2-2zM8.5 9V6a3.5 3.5 0 0 1 7 0v3"
+        />
+      </symbol>
+      <symbol id="bars" viewBox="0 0 24 24">
+        <path d="M2 6h20M2 12h20M2 18h20" />
+      </symbol>
+      <symbol id="close" viewBox="0 0 24 24">
+        <path d="m5 5 14 14M5 19 19 5" />
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path d="M3 12h18m-7-7 7 7-7 7" />
+      </symbol>
+      <symbol id="pin" viewBox="0 0 24 24">
+        <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" />
+        <circle cx="12" cy="10" r="2.8" />
+      </symbol>
+      <symbol id="plus" viewBox="0 0 24 24">
+        <path d="M4 12h16M12 4v16" />
+      </symbol>
+      <symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16" /></symbol>
+      <symbol id="check" viewBox="0 0 24 24">
+        <path d="m4 13 5 5L20 6" />
+      </symbol>
+      <symbol id="bin" viewBox="0 0 24 24">
+        <path d="M3 6h18M9 6V3h6v3M5 6l1.4 15h11.2L19 6M10 10v7M14 10v7" />
+      </symbol>
+      <symbol id="turn" viewBox="0 0 24 24">
+        <path
+          d="M7 15.4C3.7 14.6 2 13.2 2 11.5 2 9 6.5 7 12 7s10 2 10 4.5S17.5 16 12 16m3-3-3 3 3 3"
+        />
+      </symbol>
+      <symbol id="user" viewBox="0 0 24 24">
+        <circle cx="12" cy="7" r="4" />
+        <path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2" />
+      </symbol>
+    </svg>
+    <a class="skip" href="#menu">Langsung ke menu kopi</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="#home" aria-label="Kenangan Senja, beranda">
+          <img src="img/logo.svg" alt="" width="48" height="45" />
+          <span>Kenangan <em>Senja</em></span>
+        </a>
+        <nav aria-label="Navigasi utama" id="navigation">
+          <a href="#home" aria-current="location">Beranda</a>
+          <a href="#menu">Menu</a>
+          <a href="#products">Produk</a>
+          <a href="#about">Tentang Kami</a>
+          <a href="#reservation">Reservasi</a>
+          <a href="#journal">Jurnal</a>
+          <a href="#contact">Kontak</a>
+        </nav>
+        <div class="tools">
+          <button
+            class="icon-btn"
+            id="search-button"
+            aria-label="Cari menu dan produk"
+            aria-haspopup="dialog"
+          >
+            <svg aria-hidden="true"><use href="#search" /></svg>
+          </button>
+          <button
+            class="icon-btn"
+            id="account-button"
+            data-account
+            aria-label="Akun pengguna dan admin"
+            title="Akun pengguna dan admin"
+            aria-haspopup="dialog"
+          >
+            <svg aria-hidden="true"><use href="#user" /></svg>
+          </button>
+          <span class="divider"></span>
+          <button
+            class="icon-btn"
+            id="shopping-cart-button"
+            aria-label="Keranjang, 0 item"
+            aria-haspopup="dialog"
+          >
+            <svg aria-hidden="true"><use href="#bag" /></svg>
+            <span id="count">0</span>
+          </button>
+          <button
+            class="icon-btn"
+            id="hamburger-menu"
+            aria-expanded="false"
+            aria-controls="navigation"
+            aria-label="Buka navigasi"
+          >
+            <svg aria-hidden="true"><use href="#bars" /></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="home" aria-label="Beranda dan pilihan kopi">
+        <div class="scenery" aria-hidden="true">
+          <picture
+            class="slide current"
+            style="--scene: url(&quot;../img/hero/cappuccino.webp&quot;)"
+          >
+            <source
+              media="(max-width: 740px)"
+              srcset="img/menu/cappuccino.webp"
+            />
+            <img src="img/hero/cappuccino.webp" alt="" fetchpriority="high" />
+          </picture>
+        </div>
+        <div class="steam" aria-hidden="true"><canvas></canvas></div>
+        <div class="wrap hero-inner">
+          <div class="hero-copy">
+            <p class="eyebrow">Kedai Kopi Bandung</p>
+            <h1>Secangkir Kopi,<br /><em>Sejuta Cerita.</em></h1>
+            <p class="intro">
+              Nikmati racikan kopi pilihan untuk menemani obrolan hangat dan
+              waktu tenangmu.
+            </p>
+            <div class="actions">
+              <a class="button" href="#menu"
+                >Jelajahi Menu
+                <svg aria-hidden="true"><use href="#arrow" /></svg
+              ></a>
+              <a class="location-link" href="#contact"
+                ><svg aria-hidden="true"><use href="#pin" /></svg>Lokasi
+                Kedai</a
+              >
+            </div>
+          </div>
+          <div class="hero-bottom">
+            <div
+              class="carousel-buttons"
+              role="group"
+              aria-label="Pilih minuman"
+            >
+              <button
+                class="circle"
+                data-step="-1"
+                aria-label="Minuman sebelumnya"
+              >
+                <svg class="flip" aria-hidden="true"><use href="#arrow" /></svg>
+              </button>
+              <button
+                class="circle"
+                data-step="1"
+                aria-label="Minuman berikutnya"
+              >
+                <svg aria-hidden="true"><use href="#arrow" /></svg>
+              </button>
+              <div class="progress" aria-hidden="true">
+                <span id="slide-number">01</span><span class="track"></span
+                ><span id="slide-total">03</span>
+              </div>
+            </div>
+            <a class="scroll" href="#menu" aria-label="Gulir ke menu"
+              ><span></span
+            ></a>
+            <div class="featured" aria-live="polite" aria-atomic="true">
+              <button class="featured-info" data-detail="cappuccino">
+                <strong>Cappuccino</strong>
+                <span>Rp25.000</span>
+              </button>
+              <button
+                class="circle"
+                data-add="cappuccino"
+                aria-label="Tambah Cappuccino ke keranjang"
+              >
+                <svg aria-hidden="true"><use href="#plus" /></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="signature"
+        class="section paper"
+        aria-label="Racikan andalan"
+      >
+        <div class="wrap split">
+          <button
+            class="signature-photo reveal"
+            aria-label="Detail racikan andalan"
+          >
+            <img alt="" loading="lazy" />
+          </button>
+          <div class="prose reveal">
+            <p class="eyebrow">Racikan andalan</p>
+            <div aria-live="polite" id="signature-copy"></div>
+            <div class="actions">
+              <button class="button" id="signature-add">
+                Tambah <svg aria-hidden="true"><use href="#plus" /></svg>
+              </button>
+              <div class="carousel-buttons">
+                <button
+                  class="circle"
+                  data-signature="-1"
+                  aria-label="Racikan sebelumnya"
+                >
+                  <svg class="flip" aria-hidden="true">
+                    <use href="#arrow" />
+                  </svg>
+                </button>
+                <button
+                  class="circle"
+                  data-signature="1"
+                  aria-label="Racikan selanjutnya"
+                >
+                  <svg aria-hidden="true"><use href="#arrow" /></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="journey section"
+        id="journey"
+        aria-labelledby="journey-title"
+      >
+        <div class="wrap split">
+          <div class="prose reveal">
+            <p class="eyebrow">Perjalanan kopi</p>
+            <h2 id="journey-title">Dari kebun<br /><em>ke cangkir.</em></h2>
+            <ol>
+              <li>
+                <strong>Petik merah</strong
+                ><span
+                  >Buah matang dipetik, dipilah, lalu dikeringkan sebelum
+                  bijinya dikupas.</span
+                >
+              </li>
+              <li>
+                <strong>Sangrai</strong
+                ><span
+                  >Di dalam tabung sangrai, biji yang semula hijau berubah
+                  cokelat dan mulai harum.</span
+                >
+              </li>
+              <li>
+                <strong>Seduh</strong
+                ><span
+                  >Kopi digiling saat dipesan. Air panas mengalir melewati bubuk
+                  kopi hingga tetes terakhir.</span
+                >
+              </li>
+            </ol>
+          </div>
+          <figure class="pour" aria-hidden="true">
+            <svg viewBox="0 0 460 480">
+              <defs>
+                <linearGradient id="ceramic">
+                  <stop stop-color="#633c27" />
+                  <stop offset=".45" stop-color="#301911" />
+                  <stop offset="1" stop-color="#170f0c" />
+                </linearGradient>
+                <linearGradient id="brew" x2="0" y2="1">
+                  <stop stop-color="#f6b565" />
+                  <stop offset="1" stop-color="#713115" />
+                </linearGradient>
+                <clipPath id="inside">
+                  <path d="M124 289Q129 399 198 414H262Q331 399 336 289Z" />
+                </clipPath>
+              </defs>
+              <g stroke="#dba470" fill="none" stroke-width="1.7">
+                <circle cx="230" cy="242" r="198" opacity=".28" />
+                <circle
+                  cx="230"
+                  cy="242"
+                  r="188"
+                  opacity=".16"
+                  stroke-dasharray="2 7"
+                />
+                <path
+                  d="M106 48H354L334 91H126ZM131 101H329L307 139H153Z"
+                  fill="url(#ceramic)"
+                />
+                <path d="M205 139H255L244 159H216Z" fill="#7f4824" />
+                <path d="M149 112H311M157 124H303M118 62H342" opacity=".6" />
+                <path
+                  d="M334 309C420 279 393 373 313 375L323 358C367 354 389 307 334 325Z"
+                  fill="url(#ceramic)"
+                />
+                <ellipse cx="230" cy="418" rx="161" ry="13" fill="#190e0b" />
+                <path
+                  d="M124 289Q129 399 198 414H262Q331 399 336 289Z"
+                  fill="url(#ceramic)"
+                />
+                <g clip-path="url(#inside)">
+                  <g class="liquid">
+                    <path
+                      d="M120 300Q178 288 230 300T340 300V427H120Z"
+                      fill="url(#brew)"
+                    />
+                    <path
+                      d="M120 307Q178 295 230 307T340 307"
+                      stroke="#ffcf88"
+                    />
+                  </g>
+                  <path d="M143 309Q151 369 183 388" opacity=".48" />
+                </g>
+                <ellipse cx="230" cy="289" rx="106" ry="11" fill="#281510" />
+                <path
+                  class="stream"
+                  d="M230 160Q228 217 230 289"
+                  stroke="url(#brew)"
+                  stroke-width="7"
+                  pathLength="1"
+                />
+                <ellipse class="ripples" cx="230" cy="290" rx="24" ry="4" />
+              </g>
+            </svg>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section menu" id="menu" aria-labelledby="menu-title">
+        <div class="wrap">
+          <div class="section-heading reveal">
+            <p class="eyebrow">Menu Kami</p>
+            <h2 id="menu-title">Pilih <em>seduhanmu.</em></h2>
+          </div>
+          <div class="menu-toolbar">
+            <div class="filters">
+              <button data-filter="all" aria-pressed="true">Semua</button>
+              <button data-filter="kopi" aria-pressed="false">Minuman</button>
+              <button data-filter="biji" aria-pressed="false">Biji kopi</button>
+            </div>
+            <div class="carousel-buttons">
+              <button
+                class="circle"
+                data-shift="-1"
+                aria-label="Menu sebelumnya"
+              >
+                <svg class="flip" aria-hidden="true"><use href="#arrow" /></svg>
+              </button>
+              <button
+                class="circle"
+                data-shift="1"
+                aria-label="Menu berikutnya"
+              >
+                <svg aria-hidden="true"><use href="#arrow" /></svg>
+              </button>
+            </div>
+          </div>
+          <div
+            class="menu-grid"
+            tabindex="0"
+            role="region"
+            aria-label="Galeri menu"
+          ></div>
+          <p id="menu-empty" hidden>Belum ada pilihan di kategori ini.</p>
+          <noscript
+            >Aktifkan JavaScript untuk menjelajahi menu dan mencoba
+            pemesanan.</noscript
+          >
+        </div>
+      </section>
+
+      <section
+        class="section products"
+        id="products"
+        aria-labelledby="product-title"
+      >
+        <div class="wrap split">
+          <div class="showcase reveal">
+            <div class="model">
+              <img
+                class="poster"
+                src="img/products/senja.webp"
+                loading="lazy"
+                alt="Kemasan kopi Senja Blend berwarna cokelat dengan ilustrasi pegunungan"
+              />
+              <canvas
+                id="coffee-model"
+                aria-label="Kemasan Senja Blend dalam 3D. Geser untuk memutar."
+                hidden
+              ></canvas>
+            </div>
+            <div class="model-controls" hidden>
+              <button
+                class="circle"
+                data-turn="-1"
+                aria-label="Putar kemasan ke kiri"
+              >
+                <svg class="flip" aria-hidden="true"><use href="#arrow" /></svg>
+              </button>
+              <span
+                ><svg aria-hidden="true"><use href="#turn" /></svg> Putar
+                kemasan</span
+              >
+              <button
+                class="circle"
+                data-turn="1"
+                aria-label="Putar kemasan ke kanan"
+              >
+                <svg aria-hidden="true"><use href="#arrow" /></svg>
+              </button>
+            </div>
+          </div>
+          <div class="prose reveal">
+            <p class="eyebrow">Biji kopi pilihan</p>
+            <h2 id="product-title">Senja <em>Blend</em></h2>
+            <p class="description"></p>
+            <dl class="notes">
+              <div>
+                <dt>Profil rasa</dt>
+                <dd>Cokelat &amp; karamel</dd>
+              </div>
+              <div>
+                <dt>Sangrai</dt>
+                <dd>Medium</dd>
+              </div>
+              <div>
+                <dt>Berat bersih</dt>
+                <dd>100 g</dd>
+              </div>
+            </dl>
+            <div class="actions">
+              <button class="button" data-add="senja">
+                <svg aria-hidden="true"><use href="#bag" /></svg>Tambah ke
+                Keranjang
+              </button>
+              <button
+                class="price"
+                data-detail="senja"
+                aria-label="Lihat detail Senja Blend"
+              ></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section about" id="about" aria-labelledby="about-title">
+        <div class="wrap split">
+          <div class="prose reveal">
+            <p class="eyebrow">Tentang Kami</p>
+            <h2 id="about-title">
+              Cerita di balik<br /><em>Kenangan Senja.</em>
+            </h2>
+            <p>
+              Di Bandung, sore sering datang bersama hujan. Kami membayangkan
+              sebuah kedai kecil tempat orang bisa singgah sampai reda, lalu
+              tinggal lebih lama karena obrolannya terasa akrab.
+            </p>
+            <p>
+              Di balik meja bar, kami menggiling biji kopi saat kamu memesan.
+              Mau espresso yang pekat atau latte yang lembut, kami senang bisa
+              jadi bagian kecil dari soremu.
+            </p>
+            <a class="text-link" href="#contact"
+              >Kunjungi kedai <svg aria-hidden="true"><use href="#arrow" /></svg
+            ></a>
+          </div>
+          <figure class="story-image reveal">
+            <img
+              src="img/barista.webp"
+              alt="Barista menuangkan susu untuk membuat pola daun pada kopi"
+              loading="lazy"
+              width="940"
+              height="940"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <section id="gallery" class="section" aria-label="Galeri dan testimoni">
+        <div class="wrap">
+          <div class="section-heading reveal">
+            <p class="eyebrow">Galeri kedai</p>
+            <h2>Sudut <em>favoritmu.</em></h2>
+          </div>
+          <div class="gallery-strip reveal">
+            <button>
+              <img
+                src="img/kedai/ruang.webp"
+                loading="lazy"
+                alt="Ruang utama kedai di sore hari"
+              /><span>Ruang utama ↗</span>
+            </button>
+            <button>
+              <img
+                src="img/barista.webp"
+                loading="lazy"
+                alt="Barista sedang meracik kopi"
+              /><span>Di balik bar ↗</span>
+            </button>
+            <button>
+              <img
+                src="img/kedai/teras.webp"
+                loading="lazy"
+                alt="Teras taman selepas hujan"
+              /><span>Teras taman ↗</span>
+            </button>
+          </div>
+          <div class="reviews reveal" aria-label="Testimoni ilustratif">
+            <button
+              class="circle"
+              data-review="-1"
+              aria-label="Ulasan sebelumnya"
+            >
+              <svg class="flip" aria-hidden="true"><use href="#arrow" /></svg>
+            </button>
+            <div aria-live="polite">
+              <span class="stars"></span>
+              <blockquote></blockquote>
+              <p></p>
+              <small>Testimoni fiktif untuk portofolio</small>
+            </div>
+            <button
+              class="circle"
+              data-review="1"
+              aria-label="Ulasan berikutnya"
+            >
+              <svg aria-hidden="true"><use href="#arrow" /></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="section paper"
+        id="reservation"
+        aria-labelledby="book-title"
+      >
+        <div class="wrap split">
+          <div class="prose reveal">
+            <p class="eyebrow">Reservasi meja</p>
+            <h2 id="book-title">Satu meja<br /><em>untuk ceritamu.</em></h2>
+            <p>
+              Pilih jadwal untuk 1–6 orang. Setiap sesi berlangsung dua jam,
+              mulai pukul 10.00 hingga sesi terakhir pukul 20.00 WIB.
+            </p>
+            <p class="booking-note"></p>
+          </div>
+          <form id="booking" class="fields reveal">
+            <label
+              >Atas nama<input
+                name="customer"
+                required
+                maxlength="70"
+                placeholder="Nama panggilan"
+                autocomplete="given-name"
+            /></label>
+            <label>Tanggal<input type="date" name="date" required /></label>
+            <div class="pair">
+              <label>Jam (WIB)<select name="time" required></select></label>
+              <label
+                >Jumlah orang<select name="guests">
+                  <option>1</option>
+                  <option selected>2</option>
+                  <option>3</option>
+                  <option>4</option>
+                  <option>5</option>
+                  <option>6</option>
+                </select></label
+              >
+            </div>
+            <button class="button">
+              Ajukan Reservasi
+              <svg aria-hidden="true"><use href="#arrow" /></svg>
+            </button>
+            <p role="status"></p>
+          </form>
+        </div>
+      </section>
+      <section class="membership section" id="member">
+        <div class="wrap reveal">
+          <p class="eyebrow">Membership</p>
+          <h2>Teman <em>Senja.</em></h2>
+          <p>
+            Setiap Rp10.000 dari pesanan yang selesai bernilai satu poin. Tukar
+            10 poin untuk potongan Rp10.000 di pesanan berikutnya.
+          </p>
+          <button class="button" data-account>
+            Gabung atau Masuk
+            <svg aria-hidden="true"><use href="#arrow" /></svg>
+          </button>
+        </div>
+      </section>
+      <section
+        class="section paper"
+        id="journal"
+        aria-labelledby="journal-title"
+      >
+        <div class="wrap">
+          <div class="section-heading reveal">
+            <p class="eyebrow">Jurnal kopi</p>
+            <h2>Catatan <em>barista.</em></h2>
+          </div>
+          <div id="articles"></div>
+        </div>
+      </section>
+      <section id="faq" class="section paper" aria-label="Pertanyaan umum">
+        <div class="wrap split">
+          <div class="reveal">
+            <p class="eyebrow">Tanya jawab</p>
+            <h2>Sebelum <em>singgah.</em></h2>
+          </div>
+          <div class="questions reveal">
+            <details>
+              <summary>Apakah saya perlu reservasi?</summary>
+              <p>
+                Kamu bisa datang langsung atau memilih sesi dua jam di bagian
+                <a href="#reservation">reservasi</a>. Permintaan perlu
+                dikonfirmasi oleh admin.
+              </p>
+            </details>
+            <details>
+              <summary>Bisakah saya memesan tanpa akun?</summary>
+              <p>
+                Bisa. Gunakan nama panggilan ketika checkout. Masuk sebelum
+                berbelanja jika ingin menyimpan riwayat dan mengumpulkan poin.
+              </p>
+            </details>
+            <details>
+              <summary>Bagaimana cara memakai poin?</summary>
+              <p>
+                Masuk ke akun Teman Senja. Setelah terkumpul 10 poin, centang
+                opsi penukaran saat checkout dengan minimum belanja Rp10.000.
+                Poin dikembalikan jika pesanan dibatalkan.
+              </p>
+            </details>
+            <details>
+              <summary>Apakah pembayaran dan reservasi ini sungguhan?</summary>
+              <p>
+                Ini kedai fiktif untuk portofolio. Semua transaksi dan pemesanan
+                meja adalah simulasi. Gunakan data contoh dan jangan masukkan
+                informasi pembayaran asli.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="section contact"
+        id="contact"
+        aria-labelledby="contact-title"
+      >
+        <div class="wrap split">
+          <div class="prose reveal">
+            <p class="eyebrow">Kontak</p>
+            <h2 id="contact-title">Sampai jumpa<br /><em>di kedai.</em></h2>
+            <p>Bandung, Jawa Barat, Indonesia</p>
+            <a
+              href="https://www.google.com/maps/search/?api=1&amp;query=Bandung%2C%20Jawa%20Barat"
+              class="text-link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg aria-hidden="true"><use href="#pin" /></svg> Lihat Bandung di
+              peta
+            </a>
+          </div>
+          <form id="contact-form" class="reveal">
+            <label
+              >Nama<input
+                name="name"
+                placeholder="Nama kamu"
+                required
+                maxlength="70"
+                pattern=".*\S.*"
+                autocomplete="name"
+            /></label>
+            <label
+              >Email<input
+                type="email"
+                name="email"
+                placeholder="nama@email.com"
+                required
+                maxlength="150"
+                autocomplete="email"
+            /></label>
+            <label
+              >Pesan<textarea
+                rows="3"
+                name="message"
+                placeholder="Apa yang ingin kamu sampaikan?"
+                required
+                maxlength="1000"
+              ></textarea>
+            </label>
+            <p class="hint">Pesan tidak dikirim atau disimpan.</p>
+            <button class="button" type="submit">
+              Simulasikan Kirim
+              <svg aria-hidden="true"><use href="#arrow" /></svg>
+            </button>
+            <p role="status" id="contact-feedback"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap directory">
+        <a href="#signature">Andalan</a><a href="#journey">Perjalanan Kopi</a
+        ><a href="#gallery">Galeri</a><a href="#reservation">Reservasi</a
+        ><a href="#member">Member</a><a href="#journal">Jurnal</a
+        ><a href="#faq">FAQ</a><button data-account>Akun</button>
+      </div>
+      <div class="wrap">
+        <a class="brand" href="#home"
+          ><img
+            src="img/logo.svg"
+            loading="lazy"
+            width="42"
+            height="39"
+            alt=""
+          /><span>Kenangan <em>Senja</em></span></a
+        >
+        <small
+          >Proyek portofolio · Berdasarkan desain awal Sandhika Galih</small
+        >
+        <a class="circle" href="#home" aria-label="Kembali ke atas"
+          ><svg class="up" aria-hidden="true"><use href="#arrow" /></svg
+        ></a>
+      </div>
+    </footer>
+
+    <dialog id="account" aria-labelledby="account-title">
+      <div class="dialog-head">
+        <h2 id="account-title">Teman Senja</h2>
+        <button class="icon-btn" data-close aria-label="Tutup akun">
+          <svg aria-hidden="true"><use href="#close" /></svg>
+        </button>
+      </div>
+      <div id="account-content"></div>
+    </dialog>
+    <dialog id="reader" aria-labelledby="reader-title">
+      <div class="dialog-head">
+        <h2 id="reader-title"></h2>
+        <button class="icon-btn" data-close aria-label="Tutup">
+          <svg aria-hidden="true"><use href="#close" /></svg>
+        </button>
+      </div>
+      <div id="reader-content"></div>
+    </dialog>
+    <dialog id="search-dialog" aria-labelledby="search-title">
+      <div class="dialog-head">
+        <h2 id="search-title">Cari menu</h2>
+        <button class="icon-btn" data-close aria-label="Tutup pencarian">
+          <svg aria-hidden="true"><use href="#close" /></svg>
+        </button>
+      </div>
+      <label class="query"
+        ><svg aria-hidden="true"><use href="#search" /></svg>
+        <input
+          id="search-box"
+          type="search"
+          aria-label="Cari menu dan produk"
+          placeholder="Ketik nama kopi atau bahan…"
+          autocomplete="off"
+          autofocus
+        />
+      </label>
+      <div class="results" aria-live="polite"></div>
+    </dialog>
+
+    <dialog id="detail-dialog" aria-labelledby="detail-title">
+      <button class="icon-btn" data-close aria-label="Tutup detail">
+        <svg aria-hidden="true"><use href="#close" /></svg>
+      </button>
+      <img alt="" class="detail-photo" />
+      <div class="detail-content">
+        <h2 id="detail-title"></h2>
+        <p class="description"></p>
+        <div class="detail-order">
+          <div class="quantity"></div>
+          <strong></strong>
+        </div>
+        <button class="button" id="detail-add">
+          <svg aria-hidden="true"><use href="#bag" /></svg> Tambah ke Keranjang
+        </button>
+      </div>
+    </dialog>
+
+    <dialog id="cart" aria-labelledby="cart-title">
+      <div class="dialog-head">
+        <h2 id="cart-title">Keranjang</h2>
+        <button class="icon-btn" data-close aria-label="Tutup keranjang">
+          <svg aria-hidden="true"><use href="#close" /></svg>
+        </button>
+      </div>
+      <div class="cart-content"></div>
+      <div class="cart-actions"></div>
+    </dialog>
+    <div class="toast" role="status"></div>
+  </body>
+</html>

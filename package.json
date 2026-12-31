@@ -1,0 +1,17 @@
+{
+  "name": "kenangan-senja",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server/index.js",
+    "admin": "node --env-file-if-exists=.env server/admin.js",
+    "test": "node --env-file-if-exists=.env tests/api.test.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "mysql2": "^3.27.0"
+  }
+}

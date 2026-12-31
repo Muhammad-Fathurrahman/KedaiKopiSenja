@@ -1,0 +1,70 @@
+.admin { background: #f7f3eb; color: var(--ink); }
+.admin .wrap { width: min(90%,1180px); }
+.admin header { background: var(--night); color: var(--cream); font-size: .9rem; }
+.admin header .wrap, .heading, .sections, .list-head, .stats, .chart, .edit-actions { display: flex; align-items: center; gap: 1rem; }
+.admin header .wrap { padding-block: 1.2rem; }
+.admin header .brand { margin-right: auto; }
+.admin #logout { border: 1px solid #f8e5c866; padding: .55rem 1rem; border-radius: 2rem; }
+.admin main { padding-block: 3.5rem; }
+.heading, .list-head { justify-content: space-between; }
+.admin .eyebrow, .admin h1 em { color: var(--copper); }
+.admin .eyebrow { margin-bottom: .75rem; }
+.admin h1 { font-size: clamp(3rem,5vw,5rem); }
+.admin h2 { font-size: 2.25rem; }
+.sections { margin: 2rem 0; border-bottom: 1px solid #ddcbb7; flex-wrap: wrap; gap: .5rem 1.7rem; }
+.sections button { padding-block: .8rem; border-bottom: 3px solid transparent; }
+.sections [aria-pressed=true] { color: var(--copper); font-weight: 700; border-color: currentColor; }
+.stats { display: grid; grid-template-columns: repeat(3,1fr); align-items: stretch; }
+.stats div, .report, .table-wrap { background: #fffdf9; border-radius: 14px; border: 1px solid #e7dbcc; }
+.stats div { padding: 1.4rem; }
+.stats div:first-child { background: #302018; color: var(--gold); }
+.stats strong { font-size: clamp(1.25rem,2.1vw,2rem); display: block; font-variant-numeric: tabular-nums; margin-top: .3rem; }
+.report { padding: 1.65rem; margin: 1.5rem 0 2rem; }
+.chart { align-items: stretch; margin-top: 2rem; gap: .5rem; }
+.chart div { flex: 1; display: flex; align-items: center; justify-content: end; flex-direction: column; min-width: 0; gap: .4rem; }
+.chart i { width: min(58%,70px); height: var(--bar-height); background: #b27541; border-radius: 6px 6px 0 0; }
+.chart small { font-size: clamp(.6rem,1.15vw,.9rem); overflow-wrap: anywhere; text-align: center; }
+.chart span, .admin td small, .report p { font-size: .9rem; color: #785f50; }
+.admin td small { display: block; }
+.admin .button { min-height: 42px; padding: .8rem 1.2rem; font-size: .9rem; }
+.table-wrap { margin-top: 1rem; overflow-x: auto; }
+table { text-align: left; width: 100%; border-collapse: collapse; font-size: .92rem; }
+th, td { padding: 1rem; overflow-wrap: anywhere; max-width: 290px; min-width: 110px; }
+th { background: #f1e6d8; }
+td { border-top: 1px solid #e7dbcc; }
+.admin td select { font-size: .86rem; min-width: 150px; padding: .55rem; }
+.table-wrap > p { text-align: center; padding: 3rem 1rem; }
+.admin .thumb { display: inline-block; margin-right: .65rem; vertical-align: middle; }
+.edit-actions button, #reload { color: var(--copper); font-weight: 600; }
+.edit-actions button:last-child, #feedback { color: #962b15; }
+#feedback:not(:empty) { margin-bottom: 1rem; }
+#remove .pair, #remove p { margin-top: 1.3rem; overflow-wrap: anywhere; }
+.admin button:hover { text-decoration: underline; }
+@media (max-width:700px) {
+  .admin header .wrap { flex-wrap: wrap; gap: .7rem; }
+  .admin header .brand { font-size: 1.3rem; }
+  .admin header .brand img { width: 30px; }
+  .admin main { padding-block: 2rem; }
+  .sections { display: grid; grid-template-columns: 1fr 1fr; gap: 0 .5rem; }
+  .sections button { text-align: left; }
+  .stats { grid-template-columns: 1fr 1fr; font-size: .85rem; }
+  .stats div, .report { padding: 1rem; }
+  .stats div:first-child { grid-column: span 2; }
+  .chart { flex-direction: column; align-items: stretch; gap: .8rem; margin-top: 1.4rem; }
+  .chart div { display: grid; height: auto; grid-template-columns: 3rem 1fr 6.5rem; gap: .6rem; }
+  .chart span { font-size: .8rem; grid-area: 1 / 1; }
+  .chart i { height: 12px; width: var(--amount); min-width: 3px; border-radius: 0 4px 4px 0; }
+  .chart small { font-size: .8rem; text-align: right; grid-area: 1 / 3; }
+  .admin h2 { font-size: 1.8rem; }
+  .table-wrap:has(table) { background: none; border: 0; }
+  .admin thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .admin table, .admin tbody { display: block; }
+  .admin tr { display: block; padding: .8rem 1rem; margin-bottom: .8rem; background: #fffdf9; border: 1px solid #e7dbcc; border-radius: 14px; }
+  .admin td { display: grid; gap: .75rem; grid-template-columns: 29% 1fr; align-items: center; max-width: none; padding: .65rem 0; }
+  .admin td:first-child { border-top: 0; }
+  .admin td::before { content: attr(data-label); color: #785f50; font-size: .8rem; }
+  .admin td select { min-width: 0; }
+  .admin td .thumb { width: 38px; height: 38px; }
+  .edit-actions button { padding: .45rem 0; }
+  .list-head { flex-wrap: wrap; }
+}

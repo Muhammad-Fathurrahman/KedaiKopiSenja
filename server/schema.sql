@@ -1,0 +1,60 @@
+CREATE TABLE IF NOT EXISTS users (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(70) NOT NULL,
+  email VARCHAR(190) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  role ENUM('member','admin') NOT NULL DEFAULT 'member',
+  points INT UNSIGNED NOT NULL DEFAULT 0
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS sessions (
+  token CHAR(64) PRIMARY KEY,
+  user_id INT UNSIGNED NOT NULL,
+  expires DATETIME NOT NULL,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  INDEX (expires)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS products (
+  id VARCHAR(40) PRIMARY KEY,
+  name VARCHAR(60) NOT NULL,
+  category ENUM('kopi','biji') NOT NULL,
+  description VARCHAR(350) NOT NULL,
+  price INT UNSIGNED NOT NULL,
+  image VARCHAR(120) NOT NULL,
+  position INT AUTO_INCREMENT UNIQUE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS orders (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  request_id CHAR(36) NOT NULL UNIQUE,
+  user_id INT UNSIGNED,
+  customer VARCHAR(70) NOT NULL,
+  items JSON NOT NULL,
+  total INT UNSIGNED NOT NULL,
+  discount INT UNSIGNED NOT NULL,
+  method ENUM('QRIS','Debit','Tunai') NOT NULL,
+  status ENUM('Baru','Diproses','Selesai','Dibatalkan') NOT NULL DEFAULT 'Baru',
+  created DATETIME NOT NULL,
+  FOREIGN KEY (user_id) REFERENCES users(id),
+  INDEX (created)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS slots (
+  slot DATETIME PRIMARY KEY
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS reservations (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  user_id INT UNSIGNED,
+  customer VARCHAR(70) NOT NULL,
+  slot DATETIME NOT NULL,
+  guests TINYINT UNSIGNED NOT NULL,
+  status ENUM('Menunggu','Dikonfirmasi','Hadir','Dibatalkan') NOT NULL DEFAULT 'Menunggu',
+  FOREIGN KEY (user_id) REFERENCES users(id),
+  FOREIGN KEY (slot) REFERENCES slots(slot)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS migrations (
+  id VARCHAR(50) PRIMARY KEY
+) ENGINE=InnoDB;
