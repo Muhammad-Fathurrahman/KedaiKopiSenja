@@ -83,9 +83,11 @@
   for (const trigger of document.querySelectorAll("[data-account]")) {
     trigger.onclick = () => {
       if (!store) {
-        content.innerHTML = `<p>Jalankan <code>npm start</code> di folder utama, lalu pilih jenis akun untuk masuk di server lokal.</p>
+        const local = ["localhost","127.0.0.1",""].includes(location.hostname);
+        content.innerHTML = local ? `<p>Jalankan <code>npm start</code> di folder utama, lalu pilih jenis akun untuk masuk di server lokal.</p>
           <div class="login-options"><a href="http://127.0.0.1:3000/#login">Login Pengguna</a>
-          <a href="http://127.0.0.1:3000/#admin">Login Admin</a></div>`;
+          <a href="http://127.0.0.1:3000/#admin">Login Admin</a></div>` :
+          '<p>Ini pratinjau portofolio. Login dan akun memerlukan server yang belum terhubung.</p>';
       } else if (member) profile();
       else login();
       dialog.showModal();

@@ -6,6 +6,10 @@ Portofolio fullstack untuk kedai kopi fiktif di Bandung. Pengunjung bisa menjela
 
 [Tampilan ponsel](docs/mobile.webp) · [Animasi uap](docs/uap.webp) · [Perjalanan kopi](docs/journey.webp) · [Produk 3D](docs/product.webp) · [Dasbor](docs/admin.webp)
 
+## Build untuk AWS Amplify
+
+Jalankan `npm run build` untuk menyalin aset frontend ke folder `dist`. Konfigurasi `amplify.jsonc` mengarahkan Amplify ke folder tersebut. Hasil build adalah pratinjau statis. Login, dasbor, data pesanan, reservasi dan poin memerlukan backend yang terhubung secara terpisah. Simulasi pembayaran dan reservasi di pratinjau tidak tersimpan di server.
+
 ## Menjalankan versi lengkap
 
 Gunakan Node.js 22.13 atau lebih baru. Buka terminal di folder utama proyek. Untuk instalasi baru jalankan `npm ci` sekali, lalu jalankan `npm start`. Di PowerShell kamu juga bisa menggunakan `npm.cmd start`.
@@ -75,3 +79,6 @@ Pada mode SQLite, tes memakai memori. Pada mode MySQL, pengujian integrasi membu
 | `img/`, `img/original/`                                                                             | Aset aktif dan arsip gambar awal                       |
 
 Dikembangkan dari [Kedai Kopi Kenangan Senja karya Sandhika Galih](https://github.com/sandhikagalih/kedai-kopi-kenangan-senja). Foto baru dibuat dengan imagegen bawaan. [Catatan aset dan prompt](docs/visuals.md) memuat rincian setiap gambar.
+#   K e d a i K o p i S e n j a  
+ #   K e d a i K o p i S e n j a  
+ 

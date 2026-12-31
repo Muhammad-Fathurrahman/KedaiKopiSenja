@@ -1,5 +1,6 @@
 # Local testing and development
 .preview/
+dist/
 node_modules/
 .env
 .env.local
